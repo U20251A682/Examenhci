@@ -1,0 +1,53 @@
+:root {
+  --blanco: #ffffff;
+  --verde: #287347;
+  --naranja: #ac4c08;
+  --texto: #202820;
+  --borde: #c9d4cc;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--blanco); color: var(--texto); font: 17px/1.55 Arial, sans-serif; }
+.header { background: var(--verde); color: white; text-align: center; padding: 24px 16px; }
+h1 { margin: 0 0 12px; font-size: clamp(1.6rem, 5vw, 2.2rem); }
+h2 { color: var(--verde); margin: 0 0 12px; }
+nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
+nav a { color: white; border: 1px solid white; padding: 10px 14px; border-radius: 8px; text-decoration: none; }
+nav a[aria-current="page"] { background: white; color: var(--verde); font-weight: bold; }
+main { max-width: 720px; margin: auto; padding: 20px 16px 32px; }
+.demo { font-size: .88rem; background: #eff5f0; padding: 12px; border-left: 4px solid var(--verde); }
+.pantalla { padding: 16px 0; }
+form, .tarjeta { display: grid; gap: 10px; padding: 18px; border: 1px solid var(--borde); border-radius: 12px; margin: 15px 0; }
+.tarjeta { background: #f4f8f4; }
+.tarjeta p, .tarjeta h3 { margin: 0; }
+label { font-weight: bold; }
+input, select { width: 100%; padding: 12px; border: 1px solid #607766; border-radius: 8px; font: inherit; color: var(--texto); background: white; }
+button { min-height: 48px; padding: 12px 16px; border: 0; border-radius: 8px; font: inherit; font-weight: bold; background: var(--naranja); color: white; cursor: pointer; }
+button.secundario { background: white; color: var(--verde); border: 1px solid var(--verde); }
+button:disabled { opacity: .6; cursor: not-allowed; }
+:focus-visible { outline: 3px solid #165fbd; outline-offset: 3px; }
+.header :focus-visible { outline-color: #ffdb91; }
+.badge { color: var(--verde); font-size: .9rem; font-weight: bold; }
+.disponible { display: inline-block; width: fit-content; background: #dcebdd; color: var(--verde); padding: 4px 10px; border-radius: 6px; font-weight: bold; font-size: .88rem; margin-top: 4px; }
+
+.lista-compacta { display: grid; gap: 8px; }
+.item-bodega { display: grid; text-align: left; background: white; color: var(--texto); border: 1px solid var(--borde); font-weight: normal; padding: 10px 12px; min-height: auto; }
+.item-bodega span { font-size: .86rem; color: #3d4d40; }
+.item-bodega.activo { border: 2px solid var(--verde); background: #eaf3ec; }
+.acciones-centro { display: grid; gap: 8px; max-width: 280px; margin: 6px auto 0; width: 100%; }
+
+.fila-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.total-destacado { font-size: 1.15rem; font-weight: bold; color: var(--naranja); background: white; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--borde); }
+
+.opcion-visual { display: flex; align-items: center; gap: 12px; background: white; padding: 12px; border-radius: 10px; border: 1px solid var(--borde); }
+.icono-alimento { background: #fdf0e6; padding: 8px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.nombre-alimento { font-size: 1.05rem; }
+.subtexto { font-size: .85rem; color: #47574a; }
+.btn-elegir { margin-left: auto; min-height: 44px; padding: 8px 14px; }
+
+[role="status"] { color: var(--verde); font-weight: bold; }
+details { padding: 4px 0; }
+summary { cursor: pointer; font-weight: bold; font-size: .92rem; }
+footer { padding: 20px; text-align: center; background: var(--verde); color: white; }
+[hidden] { display: none !important; }
+@media (min-width: 600px) { .pantalla { padding: 24px; } }

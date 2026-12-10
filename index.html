@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Cerca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Mercado Cerca</h1>
+    <nav aria-label="Navegación entre segmentos">
+      <a href="#segmento1">Segmento 1: Consumidores</a>
+      <a href="#segmento2">Segmento 2: Comerciantes</a>
+      <a href="#segmento3">Segmento 3: Asistencia por voz</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="demo">Plataforma web del Mercado Santa Rosa con asistencia de IA y control del usuario.</p>
+
+    <section id="segmento1" class="pantalla">
+      <h2>Compra rápida</h2>
+
+      <form id="form1">
+        <label for="busqueda1">¿Qué desea buscar hoy?</label>
+        <input type="text" id="busqueda1" placeholder="Ej. pollo, papa, pescado..." value="pollo" required>
+        <button type="submit">Buscar producto</button>
+      </form>
+
+      <article class="tarjeta">
+        <span class="badge">Asistente IA</span>
+        <h3 id="tituloS1">Bodegas y puestos cercanos con pollo</h3>
+
+        <div id="listaBodegas1" class="lista-compacta">
+          <button type="button" class="item-bodega activo" data-nombre="Puesto 14 - Avícola Santa Rosa" data-precio="S/ 9.50 / kg" data-dir="Pasaje A, Puesto 14 (a 50 m)">
+            <strong>Puesto 14 - Avícola Santa Rosa</strong>
+            <span>Precio: S/ 9.50 / kg · Pasaje A, Puesto 14 (a 50 m)</span>
+          </button>
+          <button type="button" class="item-bodega" data-nombre="Bodega Doña Clara" data-precio="S/ 9.80 / kg" data-dir="Av. Santa Rosa 210 (a 180 m)">
+            <strong>Bodega Doña Clara</strong>
+            <span>Precio: S/ 9.80 / kg · Av. Santa Rosa 210 (a 180 m)</span>
+          </button>
+          <button type="button" class="item-bodega" data-nombre="Puesto 88 - Carnes del Sur" data-precio="S/ 9.20 / kg" data-dir="Pasaje D, Puesto 88 (a 420 m)">
+            <strong>Puesto 88 - Carnes del Sur</strong>
+            <span>Precio: S/ 9.20 / kg · Pasaje D, Puesto 88 (a 420 m)</span>
+          </button>
+        </div>
+
+        <details>
+          <summary>¿Por qué estas sugerencias?</summary>
+          <p id="motivo1">Ordenadas por disponibilidad fresca del día, precio competitivo y cercanía a tu ubicación.</p>
+        </details>
+
+        <p role="status" id="estado1">Seleccionada: Puesto 14 - Avícola Santa Rosa (S/ 9.50 / kg)</p>
+
+        <div class="acciones-centro">
+          <button type="button" id="confirmar1">Confirmar tienda</button>
+          <button type="button" class="secundario" id="cancelar1">Cancelar por lejanía</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="segmento2" class="pantalla" hidden>
+      <h2>Pedidos por volumen</h2>
+
+      <form id="form2">
+        <label for="plato2">¿Qué prepara hoy?</label>
+        <input type="text" id="plato2" value="Lomo saltado" required>
+
+        <label for="personas2">¿Cantidad de personas?</label>
+        <input type="number" id="personas2" min="5" max="500" value="20" required>
+
+        <button type="submit">Calcular insumos y stock</button>
+      </form>
+
+      <article class="tarjeta">
+        <span class="badge">Asistente IA</span>
+        <div class="fila-cabecera">
+          <div>
+            <h3 id="tienda2">Tienda Bodega Upcina</h3>
+            <p class="disponible" id="badge2">Stock verificado</p>
+          </div>
+          <p class="total-destacado" id="total2">Total: 99 soles</p>
+        </div>
+
+        <p id="insumos2">Stock disponible: cebolla, tomate, pollo (proporción para 20 personas).</p>
+        <p id="direccion2">Dirección: Av. Primavera 123, Surco</p>
+
+        <p role="status" id="estado2"></p>
+        <button type="button" id="confirmar2">Confirmar pedido</button>
+        <button type="button" class="secundario" id="modificar2">Modificar cantidades</button>
+        <button type="button" class="secundario" id="cancelar2" hidden>Cancelar pedido</button>
+      </article>
+    </section>
+
+    <section id="segmento3" class="pantalla" hidden>
+      <h2>Alimentos fácilmente</h2>
+      <p id="paso3">Paso 1 de 2 · Buscar alimento</p>
+
+      <div class="tarjeta">
+        <span class="badge">Chat de voz</span>
+        <p id="promptVoz">¿Qué alimentos desea buscar?</p>
+        <button type="button" id="btnVoz">Presione aquí</button>
+      </div>
+
+      <form id="form3">
+        <label for="busqueda3">O escriba el alimento aquí</label>
+        <input type="text" id="busqueda3" placeholder="Ej. zanahorias, papa, manzana..." value="zanahorias" required>
+        <button type="submit">Buscar alimento</button>
+      </form>
+
+      <article class="tarjeta">
+        <span class="badge">Asistente IA · Búsqueda exitosa</span>
+
+        <div class="opcion-visual">
+          <div class="icono-alimento" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ac4c08" stroke-width="2">
+              <path d="M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7z"></path>
+              <path d="M15.42 15.42l6.37-6.37"></path>
+              <path d="M17.5 3.5l-2 4 4-2"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="nombre-alimento">Zanahorias</h3>
+            <p class="subtexto">Tienda: Surco, Av. Primavera</p>
+          </div>
+          <button type="button" class="btn-elegir" data-tienda="Surco, Av. Primavera">Elegir</button>
+        </div>
+
+        <div class="opcion-visual">
+          <div class="icono-alimento" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ac4c08" stroke-width="2">
+              <path d="M2.27 21.7s9.87-3.5 12.73-6.36a4.5 4.5 0 0 0-6.36-6.37C5.77 11.84 2.27 21.7 2.27 21.7z"></path>
+              <path d="M15.42 15.42l6.37-6.37"></path>
+              <path d="M17.5 3.5l-2 4 4-2"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="nombre-alimento">Zanahorias</h3>
+            <p class="subtexto">Tienda: Monterrico, Av. Angamos</p>
+          </div>
+          <button type="button" class="btn-elegir" data-tienda="Monterrico, Av. Angamos">Elegir</button>
+        </div>
+
+        <p role="status" id="estado3"></p>
+        <button type="button" class="secundario" id="corregir3">Corregir búsqueda</button>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Mercado Cerca · Inicio · Pedidos · Ayuda
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
